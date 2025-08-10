@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Evelyn</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #fce4ec, #f8bbd0, #fce4ec, #f48fb1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 100px 20px;
+            background-image: url('https://i.pinimg.com/originals/a7/68/99/a76899a1c61300561113a016669e22f2.gif');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            margin: 0;
+            font-family: 'Lucida Handwriting', cursive;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            animation: slideInUp 1s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            color: #c2185b;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        /* Pulsating Heart Icon */
+        .heart-icon {
+            font-size: 3rem;
+            color: #e91e63;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* Poem Section */
+        .poem {
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Surprise Button */
+        .surprise-button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Verdana', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .surprise-button:hover, .surprise-button:active {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Surprise Overlay */
+        .surprise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .surprise-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .overlay-content {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            background: #c2185b;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255,255,255,0.5);
+            transform: scale(0.5);
+            animation: popIn 0.5s forwards;
+        }
+        .overlay-content h2 {
+            font-size: 2.5rem;
+            font-family: 'Lucida Handwriting', cursive;
+            margin-bottom: 10px;
+        }
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f48fb1;
+            opacity: 0.9;
+            top: -20px; /* Start above the screen */
+            animation: fall 5s linear infinite;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #c2185b;
+            color: white;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .footer p {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes textGlow { 0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px #ffc107, 0 0 20px #ffc107; } 50% { text-shadow: 2px 2px 6px rgba(0,0,0,0.7), 0 0 20px #ffd54f, 0 0 30px #ffd54f; } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes popIn { from { transform: scale(0.5); } to { transform: scale(1); } }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .hearts, .heart { /* Existing heart styles... */ }
+    </style>
+</head>
+<body>
+    <div id="confettiContainer" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></div>
+    <!-- Existing Floating Hearts... -->
+
+    <header class="header">
+        <h1>For Evelyn</h1>
+        <p>A little something to tell you you're on my mind.</p>
+        <div class="heart-icon">♥</div>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>A Little Note For You</h2>
+            <p style="font-size: 1.2rem; line-height: 1.6;">Ever since I met you, my world has been brighter. This is just a small way of trying to show you how much you mean to me. I find myself thinking about you all the time, and I wanted to create something special just for you.</p>
+        </section>
+
+        <section class="section">
+            <h2>A Poem for You</h2>
+            <div class="poem">
+                <p>"In your eyes, a universe I find,<br>
+                A gentle soul, a brilliant mind.<br>
+                With every laugh, a melody sweet,<br>
+                My world is brighter, my life complete.<br>
+                If I could have just one wish today,<br>
+                It would be to tell you, in every way,<br>
+                How special you are, a shining star,<br>
+                Always in my thoughts, no matter how far."</p>
+            </div>
+        </section>
+
+        <!-- New Surprise Button Section -->
+        <section class="section">
+            <h2>One Last Thing...</h2>
+            <p style="margin-bottom: 25px;">I made a little surprise for you.</p>
+            <button id="surpriseButton" class="surprise-button">Click Me!</button>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>Just hoping this makes you smile.</p>
+    </footer>
+
+    <!-- Surprise Overlay Structure -->
+    <div id="surpriseOverlay" class="surprise-overlay">
+        <div class="overlay-content">
+            <span id="closeOverlay" class="close-button">&times;</span>
+            <h2>You're Absolutely Amazing!</h2>
+            <p>Just in case nobody has told you that today.</p>
+        </div>
+    </div>
+
+    <script>
+        const surpriseButton = document.getElementById('surpriseButton');
+        const surpriseOverlay = document.getElementById('surpriseOverlay');
+        const closeOverlay = document.getElementById('closeOverlay');
+        const confettiContainer = document.getElementById('confettiContainer');
+
+        // Function to launch confetti
+        function launchConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's'; // 2s to 5s
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 90%, 70%)`;
+                confettiContainer.appendChild(confetti);
+            }
+        }
+
+        // Function to clear confetti
+        function clearConfetti() {
+            confettiContainer.innerHTML = '';
+        }
+
+        // Show the surprise
+        surpriseButton.addEventListener('click', () => {
+            surpriseOverlay.classList.add('active');
+            launchConfetti();
+        });
+
+        // Hide the surprise
+        closeOverlay.addEventListener('click', () => {
+            surpriseOverlay.classList.remove('active');
+            clearConfetti();
+        });
+    </script>
+</body>
+</html>
